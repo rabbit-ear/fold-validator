@@ -1,6 +1,7 @@
 export enum FrameStyle {
-  creasePattern,
-  foldedForm,
+  abstract = "abstract",
+  creasePattern = "creasePattern",
+  foldedForm = "foldedForm",
 };
 
 export enum RenderPerspective {

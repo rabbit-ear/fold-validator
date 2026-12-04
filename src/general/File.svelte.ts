@@ -37,9 +37,9 @@ export class FOLDFile {
   frame_style: FrameStyle = $derived.by(() => {
     try {
       const frameClass = getFrameClass(this.frame);
-      console.log("detected frame class", frameClass);
       if (frameClass === "creasePattern") { return FrameStyle.creasePattern; }
       if (frameClass === "foldedForm") { return FrameStyle.foldedForm; }
+      if (frameClass === "abstract") { return FrameStyle.abstract; }
       return FrameStyle.creasePattern;
     } catch (error) {
       return FrameStyle.creasePattern;

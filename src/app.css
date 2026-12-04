@@ -1,16 +1,46 @@
 :root {
+	--app-font-size: 1rem;
+	--menubar-height: 1rem;
+	--toolbar-button-width: 1.5rem;
+  --background: #212325;
+	--text: #818386;
+	--bright: #d1d3d6;
+	--highlight: var(--text);
+	--focus-outline: 2px solid var(--highlight);
+}
+
+:root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: light dark;
-  color: var(--text);
-  background-color: #212325;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --bg-color: light-dark(#ffffff, #212325);
+  --text-color: light-dark(#121212, #f5f5f5);
+  --accent-color: light-dark(#0066cc, #66b2ff);
+}
+
+body {
+  /* color: var(--text); */
+  /* background-color: #212325; */
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* trigger by JS */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {

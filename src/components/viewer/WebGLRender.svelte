@@ -78,6 +78,14 @@
 	let cursorScreen: [number, number] = $state([0, 0]);
 	let cursorWorld: [number, number] = $state([0, 0]);
 
+  let transparentPaperColor = $derived(Renderer.CPColorMode === "dark"
+    ? "#9e9b9b"
+    : "black");
+  // let transparentOutlineColor = $derived(Renderer.CPColorMode === "dark"
+  //   ? "white"
+  //   : "black");
+  let transparentOutlineColor = "white";
+
 	let uniformOptions = $derived({
 		projectionMatrix,
 		modelViewMatrix,
@@ -85,9 +93,9 @@
 		// // these are only used by touchIndicators
 		// cursorWorld,
 		// cursorScreen,
-		frontColor: renderStyle === RenderStyle.translucent ? "#9e9b9b" : Renderer.FrontColor,
-		backColor: renderStyle === RenderStyle.translucent ? "#9e9b9b" : Renderer.BackColor,
-		outlineColor: renderStyle === RenderStyle.translucent ? "white" : "black",
+		frontColor: renderStyle === RenderStyle.translucent ? transparentPaperColor : Renderer.FrontColor,
+		backColor: renderStyle === RenderStyle.translucent ? transparentPaperColor : Renderer.BackColor,
+		outlineColor: renderStyle === RenderStyle.translucent ? transparentOutlineColor : "black",
 		cpColor: Renderer.CPColorMode === ColorMode.dark ? "#111111" : "white",
 		strokeWidth: Renderer.StrokeWidth,
 		opacity: renderStyle === RenderStyle.translucent ? 0.25 : 1,

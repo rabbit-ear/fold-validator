@@ -3,20 +3,27 @@
 	import {
 		RenderPerspective,
 		RenderStyle,
-		ColorMode,
 	} from "../../general/types.ts";
 	import { Renderer } from "../../stores/view.svelte.ts";
 	import file from "../../stores/file.svelte.ts";
 
-	let isFolded = $derived(
+	let isShowingFoldedRender = $derived(
 		Renderer.FrameClass === RenderStyle.foldedForm
 		|| Renderer.FrameClass === RenderStyle.translucent
 	);
 
+  const wrongStyleWarning = $derived.by(() => {
+    if (file.frame_style === "foldedForm" && Renderer.FrameClass === "creasePattern") {
+      return "inferred to be a folded model, rendering may contain errors";
+    }
+    return "";
+  });
+
 	const setFrameClassFolded = () => {
-		if (Renderer.FrameClass === RenderStyle.creasePattern) {
-			Renderer.FrameClass = RenderStyle.foldedForm;
-		}
+		// if (Renderer.FrameClass === RenderStyle.creasePattern) {
+		// 	Renderer.FrameClass = RenderStyle.foldedForm;
+		// }
+    Renderer.FrameClass = RenderStyle.foldedForm;
 	};
 
 	let strokeWidthSlider = $state(5);
@@ -55,19 +62,6 @@
 
 <div class="container">
 
-  <div class="radio-row">
-    <button
-      class="radio"
-      onclick={() => Renderer.CPColorMode = ColorMode.dark}
-      data-highlighted={Renderer.CPColorMode === ColorMode.dark}
-      >dark</button>
-    <button
-      class="radio"
-      onclick={() => Renderer.CPColorMode = ColorMode.light}
-      data-highlighted={Renderer.CPColorMode === ColorMode.light}
-      >light</button>
-  </div>
-
 	<!-- {#if $Perspective === RenderPerspective.perspective}
 		<span>field of view:</span>
 		<input type="text" placeholder="field of view" bind:value={$FOV}>
@@ -77,17 +71,18 @@
 	<!-- <input id="checkbox-flip-over" type="checkbox" bind:checked={$FlipCameraZ} />
 	<label for="checkbox-flip-over">flip over</label> -->
 
-	<p>style</p>
+	<p>rendering</p>
 	<div class="radio-row">
-		<button
-			class="radio"
-			onclick={() => {}}
-			data-highlighted={!isFolded}
-			>detect</button>
+		<!-- <button -->
+		<!-- 	class="radio" -->
+		<!-- 	onclick={() => setFrameClassDetect()} -->
+		<!-- 	data-highlighted={Renderer.FrameClass === RenderStyle.detect} -->
+		<!-- 	>detect</button> -->
 		<button
 			class="radio"
 			onclick={() => setFrameClassFolded()}
-			data-highlighted={isFolded}
+			data-highlighted={Renderer.FrameClass === RenderStyle.foldedForm
+        || Renderer.FrameClass === RenderStyle.translucent}
 			>folded</button>
 		<button
 			class="radio"
@@ -95,6 +90,29 @@
 			data-highlighted={Renderer.FrameClass === RenderStyle.creasePattern}
 			>CP</button>
 	</div>
+	<!-- <div class="radio-row"> -->
+	<!-- 	<button -->
+	<!-- 		class="radio" -->
+	<!-- 		onclick={() => {}} -->
+	<!-- 		data-highlighted={!isShowingFoldedRender} -->
+	<!-- 		>detect</button> -->
+	<!-- 	<button -->
+	<!-- 		class="radio" -->
+	<!-- 		onclick={() => setFrameClassFolded()} -->
+	<!-- 		data-highlighted={isShowingFoldedRender} -->
+	<!-- 		>folded</button> -->
+	<!-- 	<button -->
+	<!-- 		class="radio" -->
+	<!-- 		onclick={() => Renderer.FrameClass = RenderStyle.creasePattern} -->
+	<!-- 		data-highlighted={Renderer.FrameClass === RenderStyle.creasePattern} -->
+	<!-- 		>CP</button> -->
+	<!-- </div> -->
+
+  {#if wrongStyleWarning !== ""}
+    <div class="warning">
+      <span>{wrongStyleWarning}</span>
+    </div>
+  {/if}
 
 	<div class="radio-row">
 		<button
@@ -119,7 +137,7 @@
 			bind:value={strokeWidthSlider} />
 	{/if}
 
-	{#if isFolded}
+	{#if isShowingFoldedRender}
 		<div class="radio-row">
 			<button
 				class="radio"
@@ -165,7 +183,7 @@
 		-->
 	{/if}
 
-	{#if isFolded}
+	{#if isShowingFoldedRender}
 		<div>
 			<input
 				type="checkbox"
@@ -200,11 +218,11 @@
 			disabled={!Renderer.ShowFoldedCreases} />
 	{/if}
 
-	<!-- {#if isFolded -->
+	<!-- {#if isShowingFoldedRender -->
 	<!-- 	&& Frame.value !== undefined -->
 	<!-- 	&& (Frame.value.faceOrders || Frame.value.faces_layer)} -->
-	<!-- {#if isFolded && file.fold !== undefined && file.frame_has_orders} -->
-	{#if isFolded}
+	<!-- {#if isShowingFoldedRender && file.fold !== undefined && file.frame_has_orders} -->
+	{#if isShowingFoldedRender}
 		<p>layers</p>
 		<div>
 			<input

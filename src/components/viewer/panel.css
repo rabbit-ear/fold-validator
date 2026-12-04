@@ -1,0 +1,431 @@
+.settings-panel {
+	--ui-font: Inter, ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+	--ui-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+	--ui-red: #e53;
+	--ui-yellow: #fb4;
+	--ui-blue: #158;
+
+	--ui-focus: light-dark(var(--ui-red), var(--ui-yellow));
+
+  --ui-paper: light-dark(linen, #18181a);
+	--ui-paper-deep: light-dark(#f2e4d5,#2a2a2d);
+  --ui-ink: light-dark(#18181a, #999691);
+  --ui-button-text:#18181a;
+  --ui-color-text: light-dark(var(--ui-blue), var(--ui-yellow));
+	--ui-muted: light-dark(#424249, #8f8b83);
+  --ui-corner-triangle-color: light-dark(var(--ui-yellow), var(--ui-ink));
+	--ui-field: light-dark(linen, #0f0f10);
+
+	--ui-radius: 14px;
+	--ui-radius-sm: 7px;
+	--ui-border: 1.5px solid var(--ui-ink);
+
+	--ui-inset: 0.75rem;
+	--ui-width: 14.5rem;
+	--ui-corner: 1.6rem;
+	--ui-speed: 220ms;
+	--ui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.settings-panel .panel {
+	position: fixed;
+	z-index: 2;
+	top: var(--ui-inset);
+	left: var(--ui-inset);
+	width: var(--ui-width);
+	max-height: calc(100vh - var(--ui-inset) * 2);
+	overflow-y: auto;
+	scrollbar-width: none;
+	padding: 0.7rem 0.9rem 1rem;
+
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+
+	font-family: var(--ui-font);
+	font-size: 0.8rem;
+	line-height: 1.35;
+	color: var(--ui-ink);
+
+	background: var(--ui-paper);
+	border: var(--ui-border);
+	border-radius: var(--ui-radius);
+
+	transform-origin: top left;
+	transition:
+		opacity var(--ui-speed) var(--ui-ease),
+		transform var(--ui-speed) var(--ui-ease),
+		visibility 0s linear 0s;
+}
+.settings-panel .panel::-webkit-scrollbar { display: none; }
+
+.settings-panel[data-open=false] .panel {
+	opacity: 0;
+	visibility: hidden;
+	/* transform: translate(-6px, -6px) scale(0.94); */
+	transform: translate(-6px, -6px);
+	transition:
+		opacity var(--ui-speed) var(--ui-ease),
+		transform var(--ui-speed) var(--ui-ease),
+		visibility 0s linear var(--ui-speed);
+}
+
+.settings-panel .panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 -0.25rem -0.3rem -0.4rem;
+}
+
+/* show/hide button */
+.settings-panel button.collapse,
+.settings-panel button.corner {
+	all: unset;
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.settings-panel button.collapse {
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: var(--ui-radius-sm);
+	color: var(--ui-ink);
+	transition: background-color 150ms, color 150ms;
+}
+.settings-panel button.collapse svg {
+	width: 0.7rem;
+	height: 0.7rem;
+	fill: currentColor;
+}
+.settings-panel button.collapse:hover {
+	background: var(--ui-paper-deep);
+	color: var(--ui-yellow);
+}
+
+/* triangle in top corner */
+.settings-panel button.corner {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 2;
+	width: var(--ui-corner);
+	height: var(--ui-corner);
+	background-color: var(--ui-corner-triangle-color);
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+	opacity: 0.85;
+	transition:
+		width var(--ui-speed) var(--ui-ease),
+		height var(--ui-speed) var(--ui-ease),
+		opacity var(--ui-speed) var(--ui-ease);
+}
+.settings-panel button.corner:hover,
+.settings-panel button.corner:focus-visible {
+	width: calc(var(--ui-corner) * 1.333);
+	height: calc(var(--ui-corner) * 1.333);
+  background-color: var(--ui-corner-triangle-color);
+	opacity: 1;
+}
+.settings-panel[data-open=true] button.corner {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* fonts */
+
+.settings-panel .panel h2 {
+	font-family: var(--ui-font);
+	font-size: 0.68rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.09em;
+	color: var(--ui-ink);
+	margin: 0.3rem 0 -0.1rem;
+}
+.settings-panel .panel h2 .value {
+	font-family: var(--ui-mono);
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--ui-color-text);
+}
+
+.settings-panel .panel p,
+.settings-panel .panel label {
+	font-size: 0.8rem;
+	margin: 0;
+	color: var(--ui-ink);
+}
+.settings-panel .panel p {
+	color: var(--ui-muted);
+	margin-bottom: -0.25rem;
+}
+
+.settings-panel .panel .container {
+	gap: 0.6rem;
+}
+
+.settings-panel .warning {
+  color: var(--ui-red);
+  border: 2px solid var(--ui-red);
+  padding: 0.5rem;
+  border-radius: var(--ui-radius);
+}
+
+/* ---------- focus ---------- */
+
+.settings-panel button {
+	border: none;
+	cursor: pointer;
+  background-color: var(--ui-paper-deep);
+}
+.settings-panel button:hover {
+  /* color: var(--ui-color-text); */
+  background-color: var(--ui-paper);
+  /* background-color: var(--ui-muted); */
+}
+.settings-panel input[type=checkbox],
+.settings-panel input[type=checkbox] + label {
+	cursor: pointer;
+}
+.settings-panel input[type=range] {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background: transparent;
+	cursor: pointer;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.settings-panel .panel button:focus,
+.settings-panel .panel input:focus {
+	outline: none;
+}
+.settings-panel .panel button:focus-visible,
+.settings-panel .panel input:focus-visible,
+.settings-panel button.collapse:focus-visible {
+	outline: 2px solid var(--ui-focus);
+	outline-offset: 2px;
+}
+
+/* ---------- segmented control ---------- */
+
+.settings-panel .panel .radio-row {
+	display: flex;
+	gap: 3px;
+	padding: 3px;
+	border: var(--ui-border);
+	border-radius: 999px;
+	background: var(--ui-paper);
+}
+.settings-panel .panel .radio-row button,
+.settings-panel .panel .radio-row button:hover,
+.settings-panel .panel .radio-row button:first-of-type,
+.settings-panel .panel .radio-row button:last-of-type {
+	flex: 1;
+	padding: 0.35rem 0.6rem;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ui-ink);
+	font-family: var(--ui-font);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1;
+	transition: background-color 150ms, color 150ms;
+}
+.settings-panel .panel .radio-row button:hover {
+	background: var(--ui-paper-deep);
+}
+.settings-panel .panel .radio-row button[data-highlighted=true],
+.settings-panel .panel .radio-row button[data-highlighted=true]:hover {
+	background: var(--ui-yellow);
+	color: var(--ui-button-text);
+}
+
+/* ---------- plain buttons (e.g. color swap) ---------- */
+
+.settings-panel .panel .row {
+	gap: 0.4rem;
+}
+.settings-panel .panel button.swap {
+	width: 1.75rem;
+	height: 1.75rem;
+	padding: 0.35rem;
+	border: var(--ui-border);
+	border-radius: 50%;
+	background: var(--ui-paper);
+	transition: background-color 150ms, transform var(--ui-speed) var(--ui-ease);
+}
+.settings-panel .panel button.swap svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	fill: var(--ui-ink);
+}
+.settings-panel .panel button.swap:hover {
+	background: var(--ui-yellow);
+	border-color: var(--ui-yellow);
+	transform: rotate(180deg);
+}
+.settings-panel .panel button.swap:hover svg {
+	fill: var(--ui-paper);
+}
+
+/* ---------- range ---------- */
+
+.settings-panel .panel input[type=range] {
+	height: 1.1rem;
+}
+.settings-panel .panel input[type=range]::-webkit-slider-runnable-track {
+	height: 3px;
+	border-radius: 999px;
+	background: var(--ui-ink);
+}
+.settings-panel .panel input[type=range]::-moz-range-track {
+	height: 3px;
+	border-radius: 999px;
+	background: var(--ui-ink);
+}
+.settings-panel .panel input[type=range]::-webkit-slider-thumb {
+	width: 15px;
+	height: 15px;
+	margin-top: -6px;
+	border-radius: 50%;
+	border: 2px solid var(--ui-paper);
+	background: var(--ui-yellow);
+	transition: transform 150ms;
+}
+.settings-panel .panel input[type=range]::-moz-range-thumb {
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	border: 2px solid var(--ui-paper);
+	background: var(--ui-yellow);
+	transition: transform 150ms;
+}
+.settings-panel .panel input[type=range]:hover::-webkit-slider-thumb,
+.settings-panel .panel input[type=range]:focus-visible::-webkit-slider-thumb {
+	transform: scale(1.15);
+	outline: none;
+}
+.settings-panel .panel input[type=range]:hover::-moz-range-thumb,
+.settings-panel .panel input[type=range]:focus-visible::-moz-range-thumb {
+	transform: scale(1.15);
+	outline: none;
+}
+.settings-panel .panel input[type=range][disabled] {
+	opacity: 0.3;
+	cursor: not-allowed;
+}
+.settings-panel .panel input[type=range][disabled]::-webkit-slider-thumb {
+	/* background: var(--ui-paper); */
+  opacity: 0.0;
+	transform: none;
+}
+.settings-panel .panel input[type=range][disabled]::-moz-range-thumb {
+	/* background: var(--ui-paper); */
+  opacity: 0.0;
+	transform: none;
+}
+
+/* ---------- checkbox ---------- */
+
+.settings-panel .panel div:has(> input[type=checkbox]) {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.settings-panel .panel input[type=checkbox] {
+	-webkit-appearance: none;
+	appearance: none;
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	max-width: none;
+	margin: 0;
+	border: var(--ui-border);
+	border-radius: 4px;
+	background: var(--ui-paper) center / 72% no-repeat;
+	transition: background-color 150ms;
+}
+.settings-panel .panel input[type=checkbox]:hover {
+	background-color: var(--ui-paper-deep);
+}
+.settings-panel .panel input[type=checkbox]:checked {
+	background-color: var(--ui-yellow);
+}
+.settings-panel .panel input[type=checkbox] + label {
+	padding: 0;
+	vertical-align: baseline;
+	line-height: 1;
+}
+.settings-panel .panel input[type=checkbox][disabled],
+.settings-panel .panel input[type=checkbox][disabled] + label {
+	opacity: 0.3;
+	cursor: not-allowed;
+}
+
+/* ---------- color ---------- */
+
+.settings-panel .panel input[type=color] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 2.4rem;
+	height: 1.75rem;
+	padding: 0;
+  border: 0;
+	/* border: var(--ui-border); */
+	border-radius: var(--ui-radius-sm);
+	overflow: hidden;
+	cursor: pointer;
+}
+.settings-panel .panel input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.settings-panel .panel input[type=color]::-webkit-color-swatch { border: none; border-radius: 0; }
+.settings-panel .panel input[type=color]::-moz-color-swatch { border: none; border-radius: 0; }
+
+/* ---------- text ---------- */
+
+.settings-panel .panel input[type=text] {
+	width: 100%;
+	padding: 0.35rem 0.55rem;
+	border: var(--ui-border);
+	border-radius: var(--ui-radius-sm);
+	background: var(--ui-field);
+	color: var(--ui-ink);
+	font-family: var(--ui-mono);
+	font-size: 0.72rem;
+	font-weight: 400;
+}
+.settings-panel .panel input[type=text]:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(255, 187, 68, 0.25);
+	border-color: var(--ui-focus);
+}
+
+/* ---------- file ---------- */
+
+.settings-panel .panel input[type=file] {
+	width: 100%;
+	font-family: var(--ui-font);
+	font-size: 0.72rem;
+	color: var(--ui-muted);
+}
+.settings-panel .panel input[type=file]::file-selector-button {
+	margin-right: 0.6rem;
+	padding: 0.4rem 0.85rem;
+	border: var(--ui-border);
+	border-radius: 999px;
+	background: var(--ui-ink);
+	color: var(--ui-paper);
+	font: 500 0.75rem var(--ui-font);
+	cursor: pointer;
+	transition: background-color 150ms, color 150ms;
+}
+.settings-panel .panel input[type=file]::file-selector-button:hover {
+	background: var(--ui-yellow);
+	border-color: var(--ui-yellow);
+	color: var(--ui-button-text);
+}
