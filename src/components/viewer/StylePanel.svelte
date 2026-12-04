@@ -203,7 +203,8 @@
 	<!-- {#if isFolded -->
 	<!-- 	&& Frame.value !== undefined -->
 	<!-- 	&& (Frame.value.faceOrders || Frame.value.faces_layer)} -->
-	{#if isFolded && file.fold !== undefined && file.frame_has_orders}
+	<!-- {#if isFolded && file.fold !== undefined && file.frame_has_orders} -->
+	{#if isFolded}
 		<p>layers</p>
 		<div>
 			<input
