@@ -1,18 +1,12 @@
 <script lang="ts">
 	import { untrack } from "svelte";
-	import { getStrokeWidth } from "rabbit-ear/convert/general/svg.js";
-	import { boundingBox } from "rabbit-ear/graph/boundary/box.js";
 	import {
 		RenderPerspective,
 		RenderStyle,
 		ColorMode,
 	} from "../../general/types.ts";
-	import {
-		Frame,
-		FrameNum,
-		FrameCount,
-	} from "../../stores/file.svelte.ts";
 	import { Renderer } from "../../stores/view.svelte.ts";
+	import file from "../../stores/file.svelte.ts";
 
 	let isFolded = $derived(
 		Renderer.FrameClass === RenderStyle.foldedForm
@@ -37,12 +31,7 @@
 	});
 
 	$effect(() => {
-		const bounds = boundingBox(Frame.value);
-		const strokeWidthGuess = bounds && bounds.span
-			? getStrokeWidth(Frame.value, Math.max(...bounds.span))
-			: getStrokeWidth(Frame.value);
-
-		//
+		const strokeWidthGuess = file.frame_stroke_width;
 		let newStrokeWidth: number = 0;
 		untrack(() => {
 			// invert this: Math.pow(2, strokeWidthSlider) / 1e5;
@@ -50,33 +39,62 @@
 			newStrokeWidth = Math.pow(2, strokeWidthSlider) / 1e5;
 		});
 		Renderer.StrokeWidth = newStrokeWidth;
+  });
 
+	$effect(() => {
 		// find a decent spacing between layers (LayerNudge)
-		if (bounds && bounds.span) {
-			const maxSpan = Math.max(...bounds.span);
-			let newLayerNudge: number = 0;
-			untrack(() => {
-				layerNudgeSlider = Math.log2((maxSpan * 0.001) * 1e5);
-				newLayerNudge = Math.pow(2, layerNudgeSlider) / 1e6;
-			});
-			Renderer.LayerNudge = newLayerNudge;
-		}
+    const layer_nudge = file.frame_layer_nudge;
+    let newLayerNudge: number = 0;
+    untrack(() => {
+      layerNudgeSlider = Math.log2(layer_nudge * 1e6);
+      newLayerNudge = Math.pow(2, layerNudgeSlider) / 1e6;
+    });
+    Renderer.LayerNudge = newLayerNudge;
 	});
 </script>
 
 <div class="container">
 
-	{#if FrameCount.value > 1}
-		<h2>frame: <span class="value">{FrameNum.value+1}/{FrameCount.value}</span></h2>
-		<input
-			type="range"
-			min=0
-			max={FrameCount.value - 1}
-			step=1
-			bind:value={FrameNum.value}/>
-	{/if}
+  <div class="radio-row">
+    <button
+      class="radio"
+      onclick={() => Renderer.CPColorMode = ColorMode.dark}
+      data-highlighted={Renderer.CPColorMode === ColorMode.dark}
+      >dark</button>
+    <button
+      class="radio"
+      onclick={() => Renderer.CPColorMode = ColorMode.light}
+      data-highlighted={Renderer.CPColorMode === ColorMode.light}
+      >light</button>
+  </div>
 
-	<h2>viewport</h2>
+	<!-- {#if $Perspective === RenderPerspective.perspective}
+		<span>field of view:</span>
+		<input type="text" placeholder="field of view" bind:value={$FOV}>
+		<br/>
+	{/if} -->
+
+	<!-- <input id="checkbox-flip-over" type="checkbox" bind:checked={$FlipCameraZ} />
+	<label for="checkbox-flip-over">flip over</label> -->
+
+	<p>style</p>
+	<div class="radio-row">
+		<button
+			class="radio"
+			onclick={() => {}}
+			data-highlighted={!isFolded}
+			>detect</button>
+		<button
+			class="radio"
+			onclick={() => setFrameClassFolded()}
+			data-highlighted={isFolded}
+			>folded</button>
+		<button
+			class="radio"
+			onclick={() => Renderer.FrameClass = RenderStyle.creasePattern}
+			data-highlighted={Renderer.FrameClass === RenderStyle.creasePattern}
+			>CP</button>
+	</div>
 
 	<div class="radio-row">
 		<button
@@ -91,44 +109,8 @@
 			>3D</button>
 	</div>
 
-	<!-- {#if $Perspective === RenderPerspective.perspective}
-		<span>field of view:</span>
-		<input type="text" placeholder="field of view" bind:value={$FOV}>
-		<br/>
-	{/if} -->
-
-	<!-- <input id="checkbox-flip-over" type="checkbox" bind:checked={$FlipCameraZ} />
-	<label for="checkbox-flip-over">flip over</label> -->
-
-	<h2>style</h2>
-	<div class="radio-row">
-		<button
-			class="radio"
-			onclick={() => setFrameClassFolded()}
-			data-highlighted={isFolded}
-			>folded</button>
-		<button
-			class="radio"
-			onclick={() => Renderer.FrameClass = RenderStyle.creasePattern}
-			data-highlighted={Renderer.FrameClass === RenderStyle.creasePattern}
-			>CP</button>
-	</div>
-
 	{#if Renderer.FrameClass === RenderStyle.creasePattern}
-		<div class="radio-row">
-			<button
-				class="radio"
-				onclick={() => Renderer.CPColorMode = ColorMode.dark}
-				data-highlighted={Renderer.CPColorMode === ColorMode.dark}
-				>dark</button>
-			<button
-				class="radio"
-				onclick={() => Renderer.CPColorMode = ColorMode.light}
-				data-highlighted={Renderer.CPColorMode === ColorMode.light}
-				>light</button>
-		</div>
-
-	<h2>stroke width</h2>
+    <p>stroke width</p>
 		<input
 			type="range"
 			min="1"
@@ -151,7 +133,7 @@
 				>clear</button>
 		</div>
 
-		<h2>paper color</h2>
+		<p>paper color</p>
 		<div class="row">
 			<input
 				type="color"
@@ -207,7 +189,7 @@
 			<label for="show-folded-creases">creases</label>
 		</div>
 
-		<h2>stroke</h2>
+		<p>stroke</p>
 		<input
 			type="range"
 			min="1"
@@ -218,10 +200,11 @@
 			disabled={!Renderer.ShowFoldedCreases} />
 	{/if}
 
-	{#if isFolded
-		&& Frame.value !== undefined
-		&& (Frame.value.faceOrders || Frame.value.faces_layer)}
-		<h2>layers</h2>
+	<!-- {#if isFolded -->
+	<!-- 	&& Frame.value !== undefined -->
+	<!-- 	&& (Frame.value.faceOrders || Frame.value.faces_layer)} -->
+	{#if isFolded && file.fold !== undefined && file.frame_has_orders}
+		<p>layers</p>
 		<div>
 			<input
 				type="range"
@@ -241,30 +224,9 @@
 </div>
 
 <style>
-	h2 {
-		font-size: 1.2rem;
-	}
-	input[type=text] {
-		width: 4rem;
-	}
-	input[type=text].long-input {
-		width: 10rem;
-	}
-	button.swap {
-		width: 1.5rem;
-		height: 1.5rem;
-		margin: 0;
-		padding: 2px;
-		border-radius: 0.5rem;
-		background-color: #fff3;
-	}
-	button.swap svg {
-		fill: var(--bright);
-	}
 	.row {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 0.25rem;
 	}
 </style>

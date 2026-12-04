@@ -2,7 +2,7 @@
 	import Effects from "./Effects.svelte";
 	import WebGLCanvas from "./WebGLCanvas.svelte";
 	import Settings from "./Settings.svelte";
-	import { Frame } from "../../stores/file.svelte.ts";
+	import file from "../../stores/file.svelte.ts";
 	import { Renderer } from "../../stores/view.svelte.ts";
 </script>
 
@@ -10,7 +10,7 @@
 	<Effects />
 	<Settings />
 	<WebGLCanvas
-		graph={Frame.value}
+		graph={file.frame}
 		perspective={Renderer.Perspective}
 		renderStyle={Renderer.FrameClass}
 	/>
@@ -21,6 +21,6 @@
 	/* 2px to fix the annoying canvas overspil thing that always seems to happen */
 	div {
 		width: 100%;
-		height: calc(100vh - 3rem - 3px);
+		height: calc(100vh - 3px);
 	}
 </style>

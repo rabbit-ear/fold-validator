@@ -1,9 +1,15 @@
+export enum FrameStyle {
+  creasePattern,
+  foldedForm,
+};
+
 export enum RenderPerspective {
 	perspective = "perspective",
 	orthographic = "orthographic",
 };
 
 export enum RenderStyle {
+  detect = "detect",
 	creasePattern = "creasePattern",
 	foldedForm = "foldedForm",
 	translucent = "translucent",

@@ -4,13 +4,11 @@
 		Renderer,
 	} from "../../stores/view.svelte.js";
 	import {
-		Frame,
-		FrameStyle,
-	} from "../../stores/file.svelte.js";
-	import {
 		RenderPerspective,
 		RenderStyle,
+    FrameStyle,
 	} from "../../general/types.js";
+	import file from "../../stores/file.svelte.js";
 
 	const GL_IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -1.85, 1];
 
@@ -18,7 +16,7 @@
 	// 	ViewMatrix.set([...GL_IDENTITY]);
 	// });
 	$effect(() => {
-		if (Frame.value) { Renderer.ViewMatrix = [...GL_IDENTITY]; }
+		if (file.frame) { Renderer.ViewMatrix = [...GL_IDENTITY]; }
 	});
 
 	// FrameStyle.subscribe(({ isFolded, hasOrders }) => {
@@ -47,12 +45,11 @@
 	// 	}
 	// });
 	$effect(() => {
-		const { isFolded, hasOrders } = FrameStyle.value;
-		Renderer.Perspective = (isFolded
+		Renderer.Perspective = (file.frame_style === FrameStyle.foldedForm
 			? RenderPerspective.perspective
 			: RenderPerspective.orthographic);
-		if (isFolded) {
-			Renderer.FrameClass = (hasOrders
+		if (file.frame_style === FrameStyle.foldedForm) {
+			Renderer.FrameClass = (file.frame_has_orders
 				? RenderStyle.foldedForm
 				: RenderStyle.translucent);
 		} else {

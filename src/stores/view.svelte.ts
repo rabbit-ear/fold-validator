@@ -40,7 +40,7 @@ export const Renderer = $state({
   // opacity of the 3D model
   Opacity: 1.0,
   // the colors of the origami model
-  FrontColor: DefaultFrontColor || "#1177FF",
+  FrontColor: DefaultFrontColor || "#fb4",
   BackColor: DefaultBackColor || "#ffffff",
   CPColorMode: DefaultCPColorMode || ColorMode.dark,
   // show/hide things

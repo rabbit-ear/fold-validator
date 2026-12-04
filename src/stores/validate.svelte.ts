@@ -2,7 +2,7 @@ import { type FOLD } from "rabbit-ear/types.js";
 import { foldKeys } from "rabbit-ear/fold/spec.js";
 import { validate } from "rabbit-ear/graph/validate/validate.js";
 import { hashCode } from "../general/hashCode.ts";
-import { FileString, Fold, Frames, FileHash } from "./file.svelte.ts";
+import { FileString, Fold, Frames } from "./file.svelte.ts";
 import { createSignal } from "./signal.svelte.ts";
 
 const specKeyLookup: { [key: string]: boolean } = {};

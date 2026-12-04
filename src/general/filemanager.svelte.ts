@@ -1,4 +1,5 @@
-import { FileString } from "../stores/file.svelte.ts";
+// import { FileString } from "../stores/file.svelte.ts";
+import file from "../stores/file.svelte.ts";
 
 /**
  * @description bind a variable "files" to the input element like:
@@ -17,7 +18,7 @@ export const fileDialogDidUpdate = (files: FileList | null | undefined) => {
   reader.onload = (loadEvent) => {
     const string = loadEvent.target?.result;
     if (typeof string === "string") {
-      FileString.value = string;
+      file.file_string = string;
     }
   };
 
@@ -44,7 +45,7 @@ export const fileDropDidUpdate = (event: DragEvent) => {
       event.target.result &&
       typeof event.target.result === "string"
     ) {
-      FileString.value = event.target.result;
+      file.file_string = event.target.result;
     }
   };
 
