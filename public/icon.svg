@@ -1,9 +1,12 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="-0.08 -0.08 1.16 1.16" stroke-width="0.1" stroke-linecap="round">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="-0.08 -0.08 1.16 1.16" stroke-width="0.1" stroke-linecap="round" width="1024" height="1024">
+<g>
 	<path
 		d="M1,0.2C1,0.09 0.91,0 0.8,0L0.2,0C0.09,0 0,0.09 0,0.2L0,0.8C0,0.91 0.09,1 0.2,1L0.8,1C0.91,1 1,0.91 1,0.8L1,0.2Z"
 		fill="white"
 		stroke="black"
 		stroke-width="0.1px" />
+</g>
+<g>
 	<line
 		x1="0.19"
 		y1="0.81"
@@ -12,15 +15,5 @@
 		stroke="#26F"
 		stroke-width="0.14"
 		stroke-dasharray="0.1 0.29"/>
-	<path
-		class="arrow-line"
-		fill="none"
-		stroke-width="0.09"
-		stroke="black"
-		d="M0.4,0.25C0.709,0.3118,0.8618,0.541,0.8,0.85"/>
-	<path
-		class="arrow-tail"
-		stroke="none"
-		fill="black"
-		d="M0.1,0.19L0.36,0.4L0.425,0.1Z" />
+</g>
 </svg>

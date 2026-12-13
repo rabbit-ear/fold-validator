@@ -53,10 +53,10 @@
 	border-radius: var(--ui-radius);
 
 	transform-origin: top left;
-	transition:
-		opacity var(--ui-speed) var(--ui-ease),
-		transform var(--ui-speed) var(--ui-ease),
-		visibility 0s linear 0s;
+	/* transition: */
+	/* 	opacity var(--ui-speed) var(--ui-ease), */
+	/* 	transform var(--ui-speed) var(--ui-ease), */
+	/* 	visibility 0s linear 0s; */
 }
 .settings-panel .panel::-webkit-scrollbar { display: none; }
 
@@ -64,11 +64,11 @@
 	opacity: 0;
 	visibility: hidden;
 	/* transform: translate(-6px, -6px) scale(0.94); */
-	transform: translate(-6px, -6px);
-	transition:
-		opacity var(--ui-speed) var(--ui-ease),
-		transform var(--ui-speed) var(--ui-ease),
-		visibility 0s linear var(--ui-speed);
+	/* transform: translate(-6px, -6px); */
+	/* transition: */
+	/* 	opacity var(--ui-speed) var(--ui-ease), */
+	/* 	transform var(--ui-speed) var(--ui-ease), */
+	/* 	visibility 0s linear var(--ui-speed); */
 }
 
 .settings-panel .panel-header {

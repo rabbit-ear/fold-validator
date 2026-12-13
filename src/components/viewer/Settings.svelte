@@ -1,6 +1,7 @@
 <script lang="ts">
 	import FilePanel from "./FilePanel.svelte";
 	import StylePanel from "./StylePanel.svelte";
+	import AboutPanel from "./AboutPanel.svelte";
 	import { ColorMode } from "../../general/types.ts";
 	import { Renderer } from "../../stores/view.svelte.ts";
 	import "./panel.css";
@@ -42,5 +43,6 @@
 
 		<FilePanel />
 		<StylePanel />
+    <AboutPanel />
 	</aside>
 </div>
